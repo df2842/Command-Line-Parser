@@ -3,7 +3,6 @@
 
 /* No additional imports are allowed */
 #include <stddef.h> /* for size_t */
-#include <ctype.h>
 
 /**
  * This function calculates the length of a character array passed in,
@@ -17,7 +16,7 @@
 size_t my_strlen(char *src);
 
 /**
- * This function copies a character array src into dest. The caller must ensure
+ * This function copies a character array src into dst. The caller must ensure
  * that the length of dst is at least length of src plus one. This function then
  * returns a pointer to dst. Computation must be done via pointer arithmetic.
  * No credit will be given for calling memcpy() in <string.h>.
