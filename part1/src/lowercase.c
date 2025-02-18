@@ -60,20 +60,20 @@ static char **copy_args_lowercase(int argc, char **argv)
 
     for (int i = 1; i < argc; i++)
     {
-        char *arg = malloc((my_strlen(*(argv + i)) + 1) * sizeof(char));
-        if (!arg)
+        copy[i-1] = malloc((my_strlen(argv[i]) + 1) * sizeof(char));
+        if (!copy[i-1])
         {
             fprintf(stderr, "Error: malloc failed.\n");
             free_copy(copy);
             exit(EXIT_FAILURE);
         }
 
-        *copy++ = my_strcpy(arg, *(argv + i));
-        my_strlower(arg);
+        my_strcpy(copy[i-1], argv[i]);
+        my_strlower(copy[i-1]);
     }
 
-    *copy++ = NULL;
-    return copy - argc;
+    copy[argc-1] = NULL;
+    return copy;
 }
 
 /**
