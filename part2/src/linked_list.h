@@ -17,7 +17,7 @@ typedef struct linked_list {
  * - malloc() succeeds, the head, tail, and size fields are initialized,
  *   and a pointer to the newly created linked_list is returned.
  */
-linked_list* create_linked_list();
+linked_list *create_linked_list();
 
 /**
  * Inserts a non-NULL node into a (possibly NULL) linked list.
@@ -28,16 +28,15 @@ linked_list* create_linked_list();
  *
  * If list is NULL, a new one should not be created. 
  * 
- * Returns turn if the operation was successful and false otherwise.
+ * Returns true if the operation was successful and false otherwise.
  */
-bool insert_in_order(
-    linked_list *list, void *data, int (*cmp)(const void*, const void*));
+bool insert_in_order(linked_list *list, void *data, int (*cmp)(const void *, const void *));
 
 /**
  * Prints the linked list to standard out with the function passed in to print
  * the contents of each node in the list.
  */
-void print_list(linked_list *list, void (*print_function)(void*));
+void print_list(linked_list *list, void (*print_function)(void *));
 
 /**
  * Frees a list starting from the tail.
