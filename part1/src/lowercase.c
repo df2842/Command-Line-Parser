@@ -31,9 +31,10 @@ void display_strings(char **strings) {
  */
 static void free_copy(char **copy)
 {
-    while (!*copy)
+    char **ptr = copy;
+    while (*ptr)
     {
-        free(*copy++);
+        free(*ptr++);
     }
     free(copy);
 }
