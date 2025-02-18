@@ -24,6 +24,21 @@ void display_strings(char **strings) {
 }
 
 /**
+ * Deallocate (free) any memory allocated with malloc/calloc/realloc/etc.
+ * Check with command:
+ *   valgrind --leak-check=full ./<program name> [optional args]
+ * Should see "All heap blocks were freed -- no leaks are possible".
+ */
+static void free_copy(char **copy)
+{
+    while (!*copy)
+    {
+        free(*copy++);
+    }
+    free(copy);
+}
+
+/**
  * Create a copy of the arguments stored in argv, expect that argv[0] is
  * omitted.
  * In the copy, argv[1] will be stored in copy[0], argv[2] in copy[1], etc.
@@ -32,18 +47,32 @@ void display_strings(char **strings) {
  *
  * return: an array of char*, where all letters have been converted to lowercase
  */
-static char **copy_args_lowercase(int argc, char **argv) {
-    return NULL;
-}
+static char **copy_args_lowercase(int argc, char **argv)
+{
+    char **copy = malloc(argc * sizeof(char *));
 
-/**
- * Deallocate (free) any memory allocated with malloc/calloc/realloc/etc.
- * Check with command:
- *   valgrind --leak-check=full ./<program name> [optional args]
- * Should see "All heap blocks were freed -- no leaks are possible".
- */
-static void free_copy(char **copy) {
-    return NULL;
+    if (!copy)
+    {
+        fprintf(stderr, "Error: malloc failed.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    for (int i = 1; i < argc; i++)
+    {
+        char *arg = malloc((my_strlen(*(argv + i)) + 1) * sizeof(char));
+        if (!arg)
+        {
+            fprintf(stderr, "Error: malloc failed.\n");
+            free_copy(copy);
+            exit(EXIT_FAILURE);
+        }
+
+        *copy++ = my_strcpy(arg, *(argv + i));
+        my_strlower(arg);
+    }
+
+    *copy++ = NULL;
+    return copy - argc;
 }
 
 /**
